@@ -147,27 +147,27 @@ class SideBar extends Box {
         }
         
         var animation = Toolkit.styleSheet.findAnimation("sideBarModifyContent");
+        if (animation != null) {
+            var first:AnimationKeyFrame = animation.keyFrames[0];
+            var last:AnimationKeyFrame = animation.keyFrames[animation.keyFrames.length - 1];
+            var rootComponent = Screen.instance.rootComponents[0];
 
-        var first:AnimationKeyFrame = animation.keyFrames[0];
-        var last:AnimationKeyFrame = animation.keyFrames[animation.keyFrames.length - 1];
-        var rootComponent = Screen.instance.rootComponents[0];
-        
-        first.set(new Directive("left", Value.VDimension(Dimension.PX(rootComponent.left))));
-        first.set(new Directive("top", Value.VDimension(Dimension.PX(rootComponent.top))));
-        first.set(new Directive("width", Value.VDimension(Dimension.PX(Screen.instance.actualWidth))));
-        first.set(new Directive("height", Value.VDimension(Dimension.PX(Screen.instance.actualHeight))));
+            first.set(new Directive("left", Value.VDimension(Dimension.PX(rootComponent.left))));
+            first.set(new Directive("top", Value.VDimension(Dimension.PX(rootComponent.top))));
+            first.set(new Directive("width", Value.VDimension(Dimension.PX(Screen.instance.actualWidth))));
+            first.set(new Directive("height", Value.VDimension(Dimension.PX(Screen.instance.actualHeight))));
 
-        last.set(new Directive("left", Value.VDimension(Dimension.PX(rootComponent.left))));
-        last.set(new Directive("top", Value.VDimension(Dimension.PX(rootComponent.top))));
-        last.set(new Directive("width", Value.VDimension(Dimension.PX(Screen.instance.actualWidth))));
-        last.set(new Directive("height", Value.VDimension(Dimension.PX(Screen.instance.actualHeight))));
-        
-        _lastMethod = method;
-        
-        if (activeSideBar != null && activeSideBar != this) {
-            activeSideBar.buildHideContentAnimation(animation);
+            last.set(new Directive("left", Value.VDimension(Dimension.PX(rootComponent.left))));
+            last.set(new Directive("top", Value.VDimension(Dimension.PX(rootComponent.top))));
+            last.set(new Directive("width", Value.VDimension(Dimension.PX(Screen.instance.actualWidth))));
+            last.set(new Directive("height", Value.VDimension(Dimension.PX(Screen.instance.actualHeight))));
+
+            if (activeSideBar != null && activeSideBar != this) {
+                activeSideBar.buildHideContentAnimation(animation);
+            }
+            buildContentAnimation(animation);
         }
-        buildContentAnimation(animation);
+        _lastMethod = method;
         
         var showSideBarClass = null;
         var hideSideBarClass = null;
@@ -175,34 +175,42 @@ class SideBar extends Box {
             showSideBarClass = "showSideBarLeft";
             hideSideBarClass = "hideSideBarLeft";
             var animation = Toolkit.styleSheet.findAnimation("showSideBarLeft");
-            var first:AnimationKeyFrame = animation.keyFrames[0];
-            var last:AnimationKeyFrame = animation.keyFrames[animation.keyFrames.length - 1];
-            first.set(new Directive("left", Value.VDimension(Dimension.PX(-this.actualComponentWidth - getAppropriateMargin()))));
-            last.set(new Directive("left", Value.VDimension(Dimension.PX(0))));
+            if (animation != null) {
+                var first:AnimationKeyFrame = animation.keyFrames[0];
+                var last:AnimationKeyFrame = animation.keyFrames[animation.keyFrames.length - 1];
+                first.set(new Directive("left", Value.VDimension(Dimension.PX(-this.actualComponentWidth - getAppropriateMargin()))));
+                last.set(new Directive("left", Value.VDimension(Dimension.PX(0))));
+            }
         } else if (position == "right") {
             showSideBarClass = "showSideBarRight";
             hideSideBarClass = "hideSideBarRight";
             var animation = Toolkit.styleSheet.findAnimation("showSideBarRight");
-            var first:AnimationKeyFrame = animation.keyFrames[0];
-            var last:AnimationKeyFrame = animation.keyFrames[animation.keyFrames.length - 1];
-            first.set(new Directive("left", Value.VDimension(Dimension.PX(Screen.instance.actualWidth + getAppropriateMargin()))));
-            last.set(new Directive("left", Value.VDimension(Dimension.PX(Screen.instance.actualWidth - this.actualComponentWidth))));
+            if (animation != null) {
+                var first:AnimationKeyFrame = animation.keyFrames[0];
+                var last:AnimationKeyFrame = animation.keyFrames[animation.keyFrames.length - 1];
+                first.set(new Directive("left", Value.VDimension(Dimension.PX(Screen.instance.actualWidth + getAppropriateMargin()))));
+                last.set(new Directive("left", Value.VDimension(Dimension.PX(Screen.instance.actualWidth - this.actualComponentWidth))));
+            }
         } else if (position == "top") {
             showSideBarClass = "showSideBarTop";
             hideSideBarClass = "hideSideBarTop";
             var animation = Toolkit.styleSheet.findAnimation("showSideBarTop");
-            var first:AnimationKeyFrame = animation.keyFrames[0];
-            var last:AnimationKeyFrame = animation.keyFrames[animation.keyFrames.length - 1];
-            first.set(new Directive("top", Value.VDimension(Dimension.PX(-this.actualComponentHeight - getAppropriateMargin()))));
-            last.set(new Directive("top", Value.VDimension(Dimension.PX(0))));
+            if (animation != null) {
+                var first:AnimationKeyFrame = animation.keyFrames[0];
+                var last:AnimationKeyFrame = animation.keyFrames[animation.keyFrames.length - 1];
+                first.set(new Directive("top", Value.VDimension(Dimension.PX(-this.actualComponentHeight - getAppropriateMargin()))));
+                last.set(new Directive("top", Value.VDimension(Dimension.PX(0))));
+            }
         } else if (position == "bottom") {
             showSideBarClass = "showSideBarBottom";
             hideSideBarClass = "hideSideBarBottom";
             var animation = Toolkit.styleSheet.findAnimation("showSideBarBottom");
-            var first:AnimationKeyFrame = animation.keyFrames[0];
-            var last:AnimationKeyFrame = animation.keyFrames[animation.keyFrames.length - 1];
-            first.set(new Directive("top", Value.VDimension(Dimension.PX(Screen.instance.actualHeight + getAppropriateMargin()))));
-            last.set(new Directive("top", Value.VDimension(Dimension.PX(Screen.instance.actualHeight - this.actualComponentHeight))));
+            if (animation != null) {
+                var first:AnimationKeyFrame = animation.keyFrames[0];
+                var last:AnimationKeyFrame = animation.keyFrames[animation.keyFrames.length - 1];
+                first.set(new Directive("top", Value.VDimension(Dimension.PX(Screen.instance.actualHeight + getAppropriateMargin()))));
+                last.set(new Directive("top", Value.VDimension(Dimension.PX(Screen.instance.actualHeight - this.actualComponentHeight))));
+            }
         }
         
         
@@ -367,19 +375,21 @@ class SideBar extends Box {
         }
         
         var animation = Toolkit.styleSheet.findAnimation("sideBarRestoreContent");
-        var first:AnimationKeyFrame = animation.keyFrames[0];
-        var last:AnimationKeyFrame = animation.keyFrames[animation.keyFrames.length - 1];
         var rootComponent = Screen.instance.rootComponents[0];
-        
-        first.set(new Directive("left", Value.VDimension(Dimension.PX(rootComponent.left))));
-        first.set(new Directive("top", Value.VDimension(Dimension.PX(rootComponent.top))));
-        first.set(new Directive("width", Value.VDimension(Dimension.PX(rootComponent.width))));
-        first.set(new Directive("height", Value.VDimension(Dimension.PX(rootComponent.height))));
-        
-        last.set(new Directive("left", Value.VDimension(Dimension.PX(0))));
-        last.set(new Directive("top", Value.VDimension(Dimension.PX(0))));
-        last.set(new Directive("width", Value.VDimension(Dimension.PX(Screen.instance.width))));
-        last.set(new Directive("height", Value.VDimension(Dimension.PX(Screen.instance.height))));
+        if (animation != null) {
+            var first:AnimationKeyFrame = animation.keyFrames[0];
+            var last:AnimationKeyFrame = animation.keyFrames[animation.keyFrames.length - 1];
+
+            first.set(new Directive("left", Value.VDimension(Dimension.PX(rootComponent.left))));
+            first.set(new Directive("top", Value.VDimension(Dimension.PX(rootComponent.top))));
+            first.set(new Directive("width", Value.VDimension(Dimension.PX(rootComponent.width))));
+            first.set(new Directive("height", Value.VDimension(Dimension.PX(rootComponent.height))));
+
+            last.set(new Directive("left", Value.VDimension(Dimension.PX(0))));
+            last.set(new Directive("top", Value.VDimension(Dimension.PX(0))));
+            last.set(new Directive("width", Value.VDimension(Dimension.PX(Screen.instance.width))));
+            last.set(new Directive("height", Value.VDimension(Dimension.PX(Screen.instance.height))));
+        }
 
         for (r in Screen.instance.rootComponents) {
             if (r.hidden) {

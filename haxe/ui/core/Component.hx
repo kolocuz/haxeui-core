@@ -677,6 +677,13 @@ class Component extends ComponentImpl
             effectiveChildren.push(c);
         }
 
+        if (effectiveChildren.length == 0) {
+            for (c in childComponents) {
+                c.removeClasses(["first", "last"], invalidate);
+            }
+            return;
+        }
+
         if (effectiveChildren.length == 1) {
             effectiveChildren[0].addClasses(["first", "last"], invalidate);
             return;
@@ -1706,6 +1713,9 @@ class Component extends ComponentImpl
             behaviours.ready();
             behaviours.update();
             Toolkit.callLater(function() {
+                if (_isDisposed) {
+                    return;
+                }
                 invalidateComponentData();
                 invalidateComponentStyle();
 
@@ -1945,8 +1955,11 @@ class Component extends ComponentImpl
         layout.refresh();
 
         //TODO - Required. Something is wrong with the autosize order in the first place if we need to do that twice. Revision required for performance.
-        while (validateComponentAutoSize()) {
+        var maxIterations = 10;
+        var iteration = 0;
+        while (validateComponentAutoSize() && iteration < maxIterations) {
             layout.refresh();
+            iteration++;
         }
 
         var sizeChanged = false;
@@ -1997,6 +2010,9 @@ class Component extends ComponentImpl
                         max -= (p.style.paddingLeft + p.style.paddingRight);
                     }
                     p = p.parentComponent;
+                }
+                if (max == 0) {
+                    max = Screen.instance.width;
                 }
                 max = (max * style.maxPercentWidth) / 100;
                 if (max > 0 && _componentWidth > max) {
@@ -2200,8 +2216,8 @@ class Component extends ComponentImpl
             }
             handleFrameworkProperty("allowMouseInteraction", true);
         } else if (style.pointerEvents != null) {
+            customStyle.cursor = null;
             if (hasEvent(MouseEvent.MOUSE_OVER, onPointerEventsMouseOver) == true) {
-                customStyle.cursor = null;
                 unregisterEvent(MouseEvent.MOUSE_OVER, onPointerEventsMouseOver);
             }
             if (hasEvent(MouseEvent.MOUSE_OUT, onPointerEventsMouseOut) == true) {
@@ -2284,6 +2300,7 @@ class Component extends ComponentImpl
      * @return A new component, similar to this one.
      */
     public override function cloneComponent():Component {
+        var c:Component = cast super.cloneComponent();
         if (_componentReady == false) {
             //ready();
         }
@@ -2307,6 +2324,7 @@ class Component extends ComponentImpl
             }
             c.customStyle.apply(customStyle);
         }
+        return c;
     }
 
     private override function get_isComponentClipped():Bool {

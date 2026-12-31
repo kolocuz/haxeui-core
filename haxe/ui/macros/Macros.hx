@@ -678,7 +678,6 @@ class Macros {
                                 case TClass(String):
                                     if (value != null && value.indexOf("{{") != -1 && value.indexOf("}}") != -1) {
                                         haxe.ui.locale.LocaleManager.instance.registerComponent(cast this, $v{f.name}, value);
-                                        return value;
                                     }
                                 case _:
                             }

@@ -19,8 +19,8 @@ class HorizontalContinuousLayout extends HorizontalLayout {
             return;
         }
 
-        var ucx:Float = usableWidth;
-        if (ucx <= 0) {
+        var usableW:Float = usableWidth;
+        if (usableW <= 0) {
             return;
         }
 

@@ -353,6 +353,15 @@ private class Builder extends CompositeBuilder {
     private var _resizeW = false;
     private var _tolerance:Float = 10;
     private var _downPoint:Point = new Point();
+    private var _resizeStartX:Float = 0;
+    private var _resizeStartY:Float = 0;
+    private var _resizeStartWidth:Null<Float> = 0;
+    private var _resizeStartHeight:Null<Float> = 0;
+    private var _resizeStartLeft:Null<Float> = 0;
+    private var _resizeStartTop:Null<Float> = 0;
+    private var _resizeRects:Array<Rectangle> = null;
+    private var _resizeRectsW:Null<Float> = -1;
+    private var _resizeRectsH:Null<Float> = -1;
     private function onMouseDown(e:MouseEvent) {
         if (_window.windowManager == null) {
             return;
@@ -363,6 +372,12 @@ private class Builder extends CompositeBuilder {
         _window.windowManager.bringToFront(_window);
 
         if (_resizeN || _resizeE || _resizeS || _resizeW) {
+            _resizeStartX = e.screenX;
+            _resizeStartY = e.screenY;
+            _resizeStartWidth = _window.width;
+            _resizeStartHeight = _window.height;
+            _resizeStartLeft = _window.left;
+            _resizeStartTop = _window.top;
             e.cancel();
             for (w in _window.windowManager.windows) {
                 w.disableInteractivity(true);
@@ -378,42 +393,36 @@ private class Builder extends CompositeBuilder {
 
     private function onScreenMouseMove(e:MouseEvent) {
         if (!_window.resizable) return;
-        var dx = e.screenX - _downPoint.x;
-        var dy = e.screenY - _downPoint.y;
+        var dx = e.screenX - _resizeStartX;
+        var dy = e.screenY - _resizeStartY;
 
         var minWidth = Math.max(_window.minimumResizeWidth, 1);
         var minHeight = Math.max(_window.minimumResizeHeight, 1);
 
-        var prevWidth = _window.width;
         if (_resizeE) {
-            _window.width = Math.max(_window.width + dx, minWidth);
+            _window.width = Math.max(_resizeStartWidth + dx, minWidth);
             if (_window.maximumResizeWidth >= 1) 
                 _window.width = Math.min(_window.width, _window.maximumResizeWidth);
             _window.syncComponentValidation();
-            _downPoint.x -= prevWidth - _window.width;
         } else if (_resizeW) {
-            _window.width = Math.max(_window.width - dx, minWidth);
+            _window.width = Math.max(_resizeStartWidth - dx, minWidth);
             if (_window.maximumResizeWidth >= 1) 
                 _window.width = Math.min(_window.width, _window.maximumResizeWidth);
+            _window.left = _resizeStartLeft + (_resizeStartWidth - _window.width);
             _window.syncComponentValidation();
-            _window.left += prevWidth - _window.width;
-            _downPoint.x += prevWidth - _window.width;
         }
 
-        var prevHeight = _window.height;
         if (_resizeS) {
-            _window.height = Math.max(_window.height + dy, minHeight);
+            _window.height = Math.max(_resizeStartHeight + dy, minHeight);
             if (_window.maximumResizeHeight >= 1) 
                 _window.height = Math.min(_window.height, _window.maximumResizeHeight);
             _window.syncComponentValidation();
-            _downPoint.y -= prevHeight - _window.height;
         } else if (_resizeN) {
-            _window.height = Math.max(_window.height - dy, minHeight);
+            _window.height = Math.max(_resizeStartHeight - dy, minHeight);
             if (_window.maximumResizeHeight >= 1) 
                 _window.height = Math.min(_window.height, _window.maximumResizeHeight);
+            _window.top = _resizeStartTop + (_resizeStartHeight - _window.height);
             _window.syncComponentValidation();
-            _window.top += prevHeight - _window.height;
-            _downPoint.y += prevHeight - _window.height;
         }
     }
 
@@ -480,7 +489,12 @@ private class Builder extends CompositeBuilder {
         var classToAdd = null;
         var cursor = null;
         if (_window.resizable) {
-            var rects = Slice9.buildSrcRects(w, h, new Rectangle(_tolerance, _tolerance, w - _tolerance * 2, h - _tolerance * 2));
+            if (_resizeRects == null || _resizeRectsW != w || _resizeRectsH != h) {
+                _resizeRects = Slice9.buildSrcRects(w, h, new Rectangle(_tolerance, _tolerance, w - _tolerance * 2, h - _tolerance * 2));
+                _resizeRectsW = w;
+                _resizeRectsH = h;
+            }
+            var rects = _resizeRects;
             if (rects[0].containsPoint(x, y)) { // top left
                 _resizeN = true;
                 _resizeW = true;

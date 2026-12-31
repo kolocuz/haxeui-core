@@ -209,7 +209,7 @@ class HorizontalGridLayout extends Layout {
 
                 if (child.percentWidth != null) {
                     var cx:Float = (usableSize.width * child.percentWidth) / 100;
-                    if (cx > columnWidths[rowIndex] && _rows == 1) {
+                    if (cx > columnWidths[columnIndex] && _rows == 1) {
                         columnWidths[columnIndex] = cx;
                     } else if (usableSize.width > columnWidths[columnIndex]) {
                         columnWidths[columnIndex] = usableSize.width;

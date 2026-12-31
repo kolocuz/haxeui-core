@@ -342,10 +342,14 @@ class ItemPickerBuilder extends CompositeBuilder {
         var verticalPadding:Float = 0;
         var borderSize:Float = 0;
         if (panelContainer.style != null) {
-            marginTop = panelContainer.style.marginTop;
-            marginLeft = panelContainer.style.marginLeft;
-            marginBottom = panelContainer.style.marginBottom;
-            marginRight = panelContainer.style.marginRight;
+            var marginValue = panelContainer.style.marginTop;
+            if (marginValue != null) marginTop = marginValue;
+            marginValue = panelContainer.style.marginLeft;
+            if (marginValue != null) marginLeft = marginValue;
+            marginValue = panelContainer.style.marginBottom;
+            if (marginValue != null) marginBottom = marginValue;
+            marginValue = panelContainer.style.marginRight;
+            if (marginValue != null) marginRight = marginValue;
             horizontalPadding = panelContainer.style.paddingLeft + panelContainer.style.paddingRight;
             verticalPadding = panelContainer.style.paddingTop + panelContainer.style.paddingBottom;
             borderSize = panelContainer.style.borderTopSize;

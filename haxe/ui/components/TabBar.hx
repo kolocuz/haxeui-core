@@ -726,8 +726,10 @@ private class TabBarButton extends Button {
         _closable = value;
         var existing = findComponent("tab-close-button", Image, false);
 
-        var events:ButtonEvents = cast(this._internalEvents, ButtonEvents);
-        events.recursiveStyling = false;
+        if (this._internalEvents != null) {
+            var events:ButtonEvents = cast(this._internalEvents, ButtonEvents);
+            events.recursiveStyling = false;
+        }
         if (_closable == true && existing == null) {
             iconPosition = "far-left";
             var image = new Image();

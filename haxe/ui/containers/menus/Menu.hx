@@ -330,6 +330,9 @@ class MenuEvents extends haxe.ui.events.Events {
 
         currentSubMenu = subMenu;
         Toolkit.callLater(() -> {
+            if (subMenu._isDisposed) {
+                return;
+            }
             subMenu.handleVisibility(true);
         });
     }
@@ -386,6 +389,9 @@ class MenuEvents extends haxe.ui.events.Events {
         var root:Menu = null;
         var ref = _menu;
         while (ref != null) {
+            if (ref._internalEvents == null) {
+                break;
+            }
             var events:MenuEvents = cast(ref._internalEvents, MenuEvents);
             if (events.parentMenu == null) {
                 root = events._menu;
@@ -425,8 +431,8 @@ class MenuEvents extends haxe.ui.events.Events {
             close = false;
         } else {
             var ref = _menu;
-            var refEvents:MenuEvents = cast(ref._internalEvents, MenuEvents);
-            var refSubMenu = refEvents.currentSubMenu;
+            var refEvents:MenuEvents = ref._internalEvents != null ? cast(ref._internalEvents, MenuEvents) : null;
+            var refSubMenu = refEvents != null ? refEvents.currentSubMenu : null;
             while (refSubMenu != null) {
                 if (refSubMenu.hitTest(event.screenX, event.screenY)) {
                     close = false;
@@ -434,6 +440,9 @@ class MenuEvents extends haxe.ui.events.Events {
                 }
 
                 ref = refSubMenu;
+                if (ref._internalEvents == null) {
+                    break;
+                }
                 refEvents = cast(ref._internalEvents, MenuEvents);
                 refSubMenu = refEvents.currentSubMenu;
             }

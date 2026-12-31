@@ -520,7 +520,13 @@ private class ValueHelper {
         if (step == null) {
             step = 1;
         }
-        var newValue:Float = stepper.pos;
+        var newValue:Float = 0;
+        var pos = stepper.pos;
+        if (pos != null) {
+            newValue = pos;
+        } else if (min != null) {
+            newValue = min;
+        }
         
         if (textValue == null || StringTools.trim(textValue) == "") {
             if (min != null) {
@@ -548,7 +554,13 @@ private class ValueHelper {
         if (step == null) {
             step = 1;
         }
-        var newValue:Float = stepper.pos;
+        var newValue:Float = 0;
+        var pos = stepper.pos;
+        if (pos != null) {
+            newValue = pos;
+        } else if (min != null) {
+            newValue = min;
+        }
         
         if (textValue == null || StringTools.trim(textValue) == "") {
             if (min != null) {

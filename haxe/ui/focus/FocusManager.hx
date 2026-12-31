@@ -150,6 +150,9 @@ class FocusManager extends FocusManagerImpl {
         var top = Screen.instance.topComponent;
         var list:Array<IFocusable> = [];
         var currentFocus = buildFocusableList(top, list);
+        if (list.length == 0) {
+            return null;
+        }
 
         var index = -1;
         if (currentFocus != null) {
@@ -170,6 +173,9 @@ class FocusManager extends FocusManagerImpl {
         var top = Screen.instance.topComponent;
         var list:Array<IFocusable> = [];
         var currentFocus = buildFocusableList(top, list);
+        if (list.length == 0) {
+            return null;
+        }
 
         var index = -1;
         if (currentFocus != null) {

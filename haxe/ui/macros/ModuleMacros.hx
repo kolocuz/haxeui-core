@@ -360,7 +360,11 @@ class ModuleMacros {
                 if (list.indexOf(m.classPath) == -1) {
                     list.push(m.classPath);
                 }
-                namespaceMap.set(nsp, nsv);
+                if (!namespaceMap.exists(nsp)) {
+                    namespaceMap.set(nsp, nsv);
+                } else if (namespaceMap.get(nsp) != nsv) {
+                    Context.warning("Conflicting namespace prefix '" + nsp + "' for '" + nsv + "', keeping '" + namespaceMap.get(nsp) + "'", Context.currentPos());
+                }
             }
         }
 

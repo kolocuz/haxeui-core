@@ -89,6 +89,9 @@ private class Events extends haxe.ui.events.Events {
         var builder:Builder = cast(_menubar._compositeBuilder, Builder);
         var target:Button = cast(event.target, Button);
         var index = builder._buttons.indexOf(target);
+        if (index == -1) {
+            return;
+        }
         if (target.toggle == false) {
             var menu = builder._menus[index];
             var newEvent = new MenuEvent(MenuEvent.MENU_SELECTED);
@@ -227,7 +230,8 @@ private class Events extends haxe.ui.events.Events {
 
             if (!force && _currentMenu.hitTest(Screen.instance.currentMouseX, Screen.instance.currentMouseY)) {
                 var beforeCloseEvent = new UIEvent(UIEvent.BEFORE_CLOSE);
-                beforeCloseEvent.relatedComponent = _currentMenu.findComponentsUnderPoint(Screen.instance.currentMouseX, Screen.instance.currentMouseY, MenuItem)[0];
+                var underPoint = _currentMenu.findComponentsUnderPoint(Screen.instance.currentMouseX, Screen.instance.currentMouseY, MenuItem);
+                beforeCloseEvent.relatedComponent = underPoint.length > 0 ? underPoint[0] : null;
                 _currentMenu.dispatch(beforeCloseEvent);
                 if (beforeCloseEvent.canceled) {
                     return;
@@ -235,7 +239,8 @@ private class Events extends haxe.ui.events.Events {
             }
             if (!force && _currentMenu.hitTest(Screen.instance.currentMouseX, Screen.instance.currentMouseY)) {
                 var beforeCloseEvent = new UIEvent(UIEvent.BEFORE_CLOSE);
-                beforeCloseEvent.relatedComponent = _currentMenu.findComponentsUnderPoint(Screen.instance.currentMouseX, Screen.instance.currentMouseY, MenuItem)[0];
+                var underPoint = _currentMenu.findComponentsUnderPoint(Screen.instance.currentMouseX, Screen.instance.currentMouseY, MenuItem);
+                beforeCloseEvent.relatedComponent = underPoint.length > 0 ? underPoint[0] : null;
                 _menubar.dispatch(beforeCloseEvent);
                 if (beforeCloseEvent.canceled) {
                     return;

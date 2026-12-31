@@ -10,7 +10,13 @@ class WebServerRun extends Run {
     }
 
     public override function execute(params:Params) {
-        var browser = new ProcessRun(["start", "chrome", _address]);
+        var command = "xdg-open";
+        #if windows
+        command = "start";
+        #elseif mac
+        command = "open";
+        #end
+        var browser = new ProcessRun([command, _address]);
         browser.execute(params);
 
         var server = new ProcessRun(["nekotools", "server", "-d", _directory]);

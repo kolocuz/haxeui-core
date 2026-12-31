@@ -109,6 +109,7 @@ class PropertyEditorOptions extends PropertyEditor {
     public override function applyValue(value:Variant) {
         if (value == null) {
             buttonBar.selectedIndex = -1;
+            return;
         }
         for (button in buttonBar.findComponents(Button)) {
             if (button.text == value.toString() || button.id == value.toString()) {

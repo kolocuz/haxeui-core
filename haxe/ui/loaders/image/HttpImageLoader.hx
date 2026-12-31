@@ -90,7 +90,6 @@ class HttpImageLoader extends ImageLoaderBase {
         var http:haxe.Http = new haxe.Http(url);
         var httpStatus = -1;
         
-        #if (haxe_ver >= 4.0)
         http.onBytes = function(data:Bytes) {
             if (data != null && data.length > 0) {
                 Toolkit.assets.imageFromBytes(data, callback);
@@ -121,41 +120,6 @@ class HttpImageLoader extends ImageLoaderBase {
                 }
             }
         }
-        
-        #else
-        
-        http.onData = function(data:String) {
-            if (data != null && data.length > 0) {
-                Toolkit.assets.imageFromBytes(Bytes.ofString(data), callback);
-            } else {
-                if (httpStatus == 301 || httpStatus == 302) { // lets follow redirects
-                    #if flash 
-
-                    trace("WARNING: redirect encountered, but responseHeaders not supported, ignoring redirect");
-                    callback(null); // responseHeaders doesnt exist, will not follow redirects for flash clients
-
-                    #else
-
-                    var location = http.responseHeaders.get("location");
-                    if (location == null) {
-                        location = http.responseHeaders.get("Location");
-                    }
-                    if (location != null) {
-                        loadFromHttp(location, callback);
-                    } else {
-                        trace("WARNING: redirect encounters but no location header found (http status: " + httpStatus + ")");
-                        callback(null);
-                    }
-
-                    #end
-                } else {
-                    trace("WARNING: 0 length bytes found for '" + url + "' (http status: " + httpStatus + ")");
-                    callback(null);
-                }
-            }
-        }
-        
-        #end
         
         http.onStatus = function(status:Int) {
             httpStatus = status;

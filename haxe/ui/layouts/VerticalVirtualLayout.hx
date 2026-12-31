@@ -76,6 +76,12 @@ class VerticalVirtualLayout extends VirtualLayout {
             contentsHeight = _component.height - verticalConstraintModifier();
         }
 
+        if (dataSource.size == 0) {
+            _firstIndex = 0;
+            _lastIndex = 0;
+            return;
+        }
+
         if (comp.variableItemSize == true) {
             var totalSize:Float = 0;
             var requireInvalidation:Bool = false;

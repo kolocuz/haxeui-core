@@ -582,11 +582,9 @@ class ComponentMacros {
 
         switch (e.expr) {
             case EMeta(s, e):
-                if (metas == null) {
-                    metas = [];
-                }
-                metas.push(s);
-                buildScriptFunctionsFromExpr(e, classBuilder, builder, namedComponents, metas);
+                var newMetas:Array<MetadataEntry> = metas == null ? [] : metas.copy();
+                newMetas.push(s);
+                buildScriptFunctionsFromExpr(e, classBuilder, builder, namedComponents, newMetas);
             #if haxe4
             case EFunction(kind, f):
                 switch (kind) {

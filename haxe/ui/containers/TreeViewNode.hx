@@ -33,6 +33,9 @@ class TreeViewNode extends VBox {
     public var parentNode:TreeViewNode = null;
     
     public function nodePath(field:String = null):String {
+        if (this.data == null) {
+            return null;
+        }
         if (field == null) { // lets try to guess a field to use in the path
             if (Reflect.hasField(this.data, "id")) {
                 field = "id";
@@ -349,6 +352,9 @@ private class TreeViewNodeBuilder extends CompositeBuilder {
         }
         
         var treeview = _node.findAncestor(TreeView);
+        if (treeview == null) {
+            return;
+        }
         treeview.selectedNode = _node;
     }
     

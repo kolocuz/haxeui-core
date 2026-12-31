@@ -78,6 +78,9 @@ class ScreenBase implements IComponentContainer {
             }
             n--;
         }
+        if (n < 0) {
+            return null;
+        }
         return c;
     }
     

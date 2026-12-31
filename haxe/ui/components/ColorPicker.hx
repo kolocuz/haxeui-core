@@ -420,6 +420,9 @@ private class HSVColorPickerImpl extends ColorPickerImpl {
         if (Math.isNaN(v)) {
             v = 0;
         }
+        if (v < 0) {
+            v = 0;
+        }
         if (v > 360) {
             v = 360;
         }
@@ -443,6 +446,9 @@ private class HSVColorPickerImpl extends ColorPickerImpl {
         if (Math.isNaN(v)) {
             v = 0;
         }
+        if (v < 0) {
+            v = 0;
+        }
         if (v > 100) {
             v = 100;
         }
@@ -464,6 +470,9 @@ private class HSVColorPickerImpl extends ColorPickerImpl {
         }
         var v = Std.parseFloat(inputValue.text);
         if (Math.isNaN(v)) {
+            v = 0;
+        }
+        if (v < 0) {
             v = 0;
         }
         if (v > 100) {

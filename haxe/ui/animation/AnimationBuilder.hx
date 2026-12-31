@@ -103,14 +103,16 @@ class AnimationBuilder {
         }
 
         var frames = new AnimationKeyFrames("builder", _keyFrames);
-        target.registerEvent(AnimationEvent.END, function(e) {
+        var endHandler:AnimationEvent->Void = null;
+        endHandler = function(e) {
             target._pauseAnimationStyleChanges = false;
             target._componentAnimation = null;
-            target.unregisterEvents(AnimationEvent.END);
+            target.unregisterEvent(AnimationEvent.END, endHandler);
             if (onComplete != null) {
                 onComplete();
             }
-        });
+        };
+        target.registerEvent(AnimationEvent.END, endHandler);
 
         sortFrames();
         target._pauseAnimationStyleChanges = true;

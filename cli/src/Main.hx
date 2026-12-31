@@ -28,7 +28,7 @@ class Main {
             command: command,
             backend: backend,
             additional: args
-        }
+        };
 
         if (params.command == null) {
             Util.log('ERROR: no command specified\n');

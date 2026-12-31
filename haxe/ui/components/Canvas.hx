@@ -41,6 +41,7 @@ class Canvas extends Component implements IDataComponent {
     }
     
     public override function cloneComponent():Canvas {
+        var c:Canvas = cast super.cloneComponent();
         @:privateAccess c.componentGraphics._drawCommands = this.componentGraphics._drawCommands.copy();
         @:privateAccess c.componentGraphics.replayDrawCommands();
         return c;

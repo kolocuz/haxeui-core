@@ -401,7 +401,7 @@ class ComponentBase extends ComponentSurface implements IClonable<ComponentBase>
     **/
     @:dox(group = "Event related properties and methods")
     public function unregisterEvent<T:UIEvent>(type:EventType<T>, listener:T->Void) {
-        if (_disabledEvents != null && !_interactivityDisabled) {
+        if (_disabledEvents != null) {
             _disabledEvents.remove(type, listener);
         }
 
@@ -418,7 +418,7 @@ class ComponentBase extends ComponentSurface implements IClonable<ComponentBase>
     **/
     @:dox(group = "Event related properties and methods")
     public function unregisterEvents<T:UIEvent>(type:EventType<T>) {
-        if (_disabledEvents != null && !_interactivityDisabled) {
+        if (_disabledEvents != null) {
             _disabledEvents.removeAll(type);
         }
 
@@ -433,6 +433,9 @@ class ComponentBase extends ComponentSurface implements IClonable<ComponentBase>
     **/
     @:dox(group = "Event related properties and methods")
     public function dispatch<T:UIEvent>(event:T, target:Component = null) {
+        if (event == null) {
+            return;
+        }
         if (_pausedEvents != null && _pausedEvents.indexOf(event.type) != -1) {
             return;
         }
@@ -477,6 +480,8 @@ class ComponentBase extends ComponentSurface implements IClonable<ComponentBase>
             if (!hasEvent(UIEvent.MOVE, _onMoveInternal)) {
                 registerEvent(UIEvent.MOVE, _onMoveInternal);
             }
+        } else if (hasEvent(UIEvent.MOVE, _onMoveInternal)) {
+            unregisterEvent(UIEvent.MOVE, _onMoveInternal);
         }
     }
 
@@ -506,6 +511,9 @@ class ComponentBase extends ComponentSurface implements IClonable<ComponentBase>
 
         if (checkNextFrame) { // find any stragglers
             Toolkit.callLater(function() {
+                if (_isDisposed) {
+                    return;
+                }
                 checkComponentBounds(false);
             });
         }
@@ -572,7 +580,7 @@ class ComponentBase extends ComponentSurface implements IClonable<ComponentBase>
         }
         if (disable == true) {
             _interactivityDisabledCounter++;
-        } else {
+        } else if (_interactivityDisabledCounter > 0) {
             _interactivityDisabledCounter--;
         }
 
@@ -1053,12 +1061,15 @@ class ComponentBase extends ComponentSurface implements IClonable<ComponentBase>
      private function get_hasScreen():Bool {
          var p = this;
          while (p != null) {
+             if (p._hasScreen == true) {
+                 return true;
+             }
              if (p._hasScreen == false) {
                  return false;
              }
              p = p.parentComponent;
          }
-         return true;
+         return false;
      }
  
      /**
@@ -1310,9 +1321,9 @@ class ComponentBase extends ComponentSurface implements IClonable<ComponentBase>
          var w:Float = this.width;
          var h:Float = this.height;
          
-         var thisRect = new Rectangle(x, y, w, h);
-         var screenRect = new Rectangle(0, 0, Screen.instance.width, Screen.instance.height);
-         return !screenRect.intersects(thisRect);
+         var screenWidth:Float = Screen.instance.width;
+         var screenHeight:Float = Screen.instance.height;
+         return x >= screenWidth || x + w <= 0 || y >= screenHeight || y + h <= 0;
      }
  
     //***********************************************************************************************************

@@ -119,6 +119,7 @@ private class ShowDropDown extends DefaultBehaviour {
 @:dox(hide) @:noCompletion
 @:access(haxe.ui.core.Component)
 private class DataSourceBehaviour extends DefaultBehaviour {
+    private var _changeHandler:UIEvent->Void = null;
     public override function get():Variant {
         if (_value == null || _value.isNull == true) {
             _value = new ArrayDataSource<Dynamic>();
@@ -137,17 +138,20 @@ private class DataSourceBehaviour extends DefaultBehaviour {
         var currentItem = null;
         var currentIndex = -1;
         var dropDown = cast(_component, DropDown);
-        _component.registerEvent(UIEvent.CHANGE, (_) -> {
+        if (_changeHandler != null) {
+            _component.unregisterEvent(UIEvent.CHANGE, _changeHandler);
+        }
+        _changeHandler = (_) -> {
             currentItem = dropDown.selectedItem;
             currentIndex = dropDown.selectedIndex;
-        });
+        };
+        _component.registerEvent(UIEvent.CHANGE, _changeHandler);
         ds.onRemove = (index, item) -> {
             if (item != currentItem) {
                 dropDown.selectedIndex = -1; // to force it to change
                 dropDown.selectedItem = currentItem;
             } else {
                 dropDown.selectedIndex = -1; // to force it to change
-                dropDown.selectedIndex = index;
             }
         }
         ds.onChange = () -> {

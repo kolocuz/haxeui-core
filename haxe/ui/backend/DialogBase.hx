@@ -176,16 +176,25 @@ class DialogBase extends Box implements Draggable {
         if (autoHeight == false) {
             dialogContainer.percentHeight = 100;
             dialogContent.percentHeight = 100;
+        } else {
+            dialogContainer.percentHeight = null;
+            dialogContent.percentHeight = null;
         }
         if (centerDialog) {
             centerDialogComponent(cast(this, Dialog));
         }
         
         Toolkit.callLater(function() {
+            if (_isDisposed) {
+                return;
+            }
             if (centerDialog) {
                 centerDialogComponent(cast(this, Dialog));
             }
             Toolkit.callLater(function() {
+                if (_isDisposed) {
+                    return;
+                }
                 handleVisibility(true);
                 if (centerDialog) {
                     centerDialogComponent(cast(this, Dialog));

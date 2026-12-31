@@ -6,6 +6,7 @@ import haxe.ui.core.Platform;
 import haxe.ui.core.Screen;
 import haxe.ui.events.ActionEvent;
 import haxe.ui.events.KeyboardEvent;
+import haxe.ui.events.UIEvent;
 
 class KeyboardActionInputSource implements IActionInputSource {
     public function new() {
@@ -19,6 +20,7 @@ class KeyboardActionInputSource implements IActionInputSource {
         _started = true;
         Screen.instance.registerEvent(KeyboardEvent.KEY_DOWN, onKeyDown);
         Screen.instance.registerEvent(KeyboardEvent.KEY_UP, onKeyUp);
+        Screen.instance.registerEvent(UIEvent.HIDDEN, onScreenHidden);
     }
     
     private var _downKeys:Map<Int, Bool> = new Map<Int, Bool>(); // different platforms / frameworks behave differently, some dispatch once, others multiple - lets normalise that
@@ -50,6 +52,17 @@ class KeyboardActionInputSource implements IActionInputSource {
         if (_downKeys.exists(keyCode) == false) {
             return;
         }
+        releaseKey(keyCode);
+    }
+
+    private function onScreenHidden(e:UIEvent) {
+        var keys = [for (keyCode in _downKeys.keys()) keyCode];
+        for (keyCode in keys) {
+            releaseKey(keyCode);
+        }
+    }
+
+    private function releaseKey(keyCode:Int) {
         _downKeys.remove(keyCode);
         
         if (keyCode == Platform.instance.KeySpace) {

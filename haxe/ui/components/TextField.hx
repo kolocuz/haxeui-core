@@ -225,7 +225,7 @@ private class RestrictCharsBehaviour extends DataBehaviour {
         var testRegexpParts:Array<String> = [];
 
         if (includeChars.length > 0) {
-            testRegexpParts.push ('[^$_value]');
+            testRegexpParts.push ('[^$includeChars]');
         }
 
         if (excludeChars.length > 0) {

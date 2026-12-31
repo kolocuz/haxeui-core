@@ -94,7 +94,7 @@ class Form extends Box {
         } else {
             if (highlightInvalidFields) {
                 for (f in invalidFields) {
-                    f.shake().flash();
+                    f.shake("horizontal", null, false).flash().play();
                 }
             }
             dispatch(new ValidatorEvent(ValidatorEvent.INVALID_DATA));
